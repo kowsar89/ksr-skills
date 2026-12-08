@@ -31,3 +31,11 @@ Install a specific skill globally, then use it as shown. Examples use Claude Cod
    ```
 
    Usage: `/ksr-commit-changes <MR/PR number or URL> <commit SHA>`, e.g. `/ksr-commit-changes 2572 d1591b3d`
+
+4. **ksr-video-watch**: Watch a local video through timestamped frames and a transcript of its narration, quiet speech included. Checks for ffmpeg, Python and faster-whisper first and offers to install what is missing.
+
+   ```bash
+   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-video-watch --force
+   ```
+
+   Usage: runs on its own when you ask about a video file, e.g. `What does the narrator say in ~/Videos/feedback.mp4?`
