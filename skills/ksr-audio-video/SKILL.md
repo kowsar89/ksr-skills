@@ -1,6 +1,6 @@
 ---
 name: ksr-audio-video
-description: Watch or listen to a local audio or video file (mp4, mov, webm, mkv, mp3, wav, m4a, ogg, flac and others) - a screen recording, bug report, design feedback, voice note, call or meeting - through timestamped frames and a transcript of its speech, quiet speech included, then do what the user asks with it. Use whenever the user attaches or names an audio or video file and asks anything about it, such as what happens, what is shown or said, a summary, a transcript, a bug report or the changes it asks for.
+description: Watch or listen to a local audio or video file (mp4, mov, webm, mp3, wav, m4a and others) through timestamped frames and a transcript of its speech, quiet speech included. Use whenever the user attaches or names an audio or video file and asks anything about it.
 ---
 
 # Watch or listen
@@ -20,9 +20,11 @@ Run `bash scripts/check.sh`. If it prints `missing:` lines, **stop**: show the u
 bash scripts/run.sh <file>
 ```
 
-For a video it prints the frames it saved, up to about 30 spread over the video, each named by its second; an audio file has none. Then it prints the transcript with timestamps. Read every frame listed. For a video, tie each spoken remark to what is on screen at that moment, such as "like here" to the element the cursor points at.
+For a video it prints the frames it saved, up to about 30 spread over the video, each named by its second; an audio file has none. Then it prints the transcript with timestamps.
 
-Then do what the user asked, from the frames and the transcript together: answer, summarise, give the transcript, write the bug report, act on its feedback, and so on.
+Read only the frames the request needs. Read none when the speech alone answers it, such as a transcript or a summary of what is said. Read the frames near a moment when the speech points at the screen there, such as "like here". Read them all when the request is about what is shown or done on screen.
+
+Then do what the user asked. Where you read frames, tie each spoken remark to what is on screen at that moment.
 
 To look closer at a moment, rerun on that range in whole seconds: `--start 10 --end 18 --every 1`.
 
