@@ -26,10 +26,32 @@ class Painter:
         self.pad = round(8 * s)
         self.font = ImageFont.load_default(round(22 * s))
 
+    def fit(self, label):
+        """Wrap the label to the image width; return it with its pill's width and height."""
+        room = self.img.width - 2 * self.pad
+        fits = lambda text: self.draw.textlength(text, font=self.font) <= room
+        lines = []
+        for para in label.split('\n'):
+            line = ''
+            for word in para.split(' '):
+                if fits(f'{line} {word}' if line else word):
+                    line = f'{line} {word}' if line else word
+                    continue
+                if line:
+                    lines.append(line)
+                while not fits(word):  # break a word wider than the image, such as a URL
+                    cut = max(n for n in range(1, len(word) + 1) if n == 1 or fits(word[:n]))
+                    lines.append(word[:cut])
+                    word = word[cut:]
+                line = word
+            lines.append(line)
+        label = '\n'.join(lines)
+        l, t, r, b = self.draw.multiline_textbbox((0, 0), label, font=self.font)
+        return label, r - l + 2 * self.pad, b - t + 2 * self.pad, l, t
+
     def pill(self, label, x, y, color, anchor='lt'):
         """Draw white text on a rounded colour pill; anchor 'lt' puts (x, y) top-left, 'mm' centres it."""
-        l, t, r, b = self.draw.multiline_textbbox((0, 0), label, font=self.font)
-        w, h = r - l + 2 * self.pad, b - t + 2 * self.pad
+        label, w, h, l, t = self.fit(label)
         if anchor == 'mm':
             x, y = x - w / 2, y - h / 2
         x = min(max(x, 0), self.img.width - w)
@@ -41,8 +63,7 @@ class Painter:
         p = self.pad
         self.draw.rounded_rectangle([x1 - p, y1 - p, x2 + p, y2 + p], radius=2 * p, outline=color, width=self.stroke)
         if label:
-            h = self.draw.multiline_textbbox((0, 0), label, font=self.font)[3] + 2 * p
-            above = y1 - 2 * p - h
+            above = y1 - 2 * p - self.fit(label)[2]
             self.pill(label, x1 - p, above if above >= 0 else y2 + 2 * p, color)
 
     def arrow(self, fx, fy, tx, ty, color, label=None):
@@ -116,7 +137,10 @@ def main():
     except OSError as err:
         die(err)
     if arg == '--grid':
-        img = grid(img, int(sys.argv[4]) if len(sys.argv) > 4 else 100)
+        step = sys.argv[4] if len(sys.argv) > 4 else '100'
+        if not step.isdigit() or int(step) < 1:
+            die(f'grid step must be a whole number of pixels, at least 1, not {step}')
+        img = grid(img, int(step))
     else:
         try:
             img = edit(img, json.loads(arg))

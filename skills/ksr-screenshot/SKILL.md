@@ -9,7 +9,7 @@ Run the scripts in this skill's `scripts/` directory with `bash`.
 
 ## 1. Requirements
 
-Run `bash scripts/check.sh`. To take screenshots, your tools must also include Playwright MCP's `browser_navigate`, `browser_take_screenshot` and `browser_evaluate`; editing an existing image does not need them.
+Run `bash scripts/check.sh`. To take screenshots, your tools must also include Playwright MCP's `browser_navigate`, `browser_take_screenshot`, `browser_evaluate` and `browser_resize`; editing an existing image does not need them.
 
 If `check.sh` prints `missing:` lines or a needed Playwright tool is absent, **stop**: show the user each missing item with its install command and offer to run the commands yourself. Run them only once the user agrees, then check again.
 
