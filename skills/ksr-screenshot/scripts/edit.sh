@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run edit.py with the Pillow that setup.sh installed.
-# Usage: edit.sh <in> <out> '<json list of edits>' | edit.sh <in> <out> --grid [STEP]
+# Usage: edit.sh <in> <out> - < edits.json | edit.sh <in> <out> --grid [STEP]
 set -euo pipefail
 
 SCRIPTS=$(cd "$(dirname "$0")" && pwd)

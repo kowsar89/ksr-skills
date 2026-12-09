@@ -19,7 +19,9 @@ If `check.sh` prints `missing:` lines or a needed Playwright tool is absent, **s
 
 ## 2. Capture
 
-Open the page with `browser_navigate`, then call `browser_take_screenshot` with an absolute `filename` ending in `.png`. Add `fullPage: true` for the whole page. Resize the window first with `browser_resize` for a set size, such as 390×844 for mobile.
+Open the page with `browser_navigate`, then call `browser_take_screenshot` with an absolute `filename` ending in `.png`. Add `fullPage: true` for the whole page. Resize the window first with `browser_resize` for a set size, such as 390×844. This changes only the size: the page still sees a desktop browser, so a site that serves mobile pages by user agent, such as WordPress's `wp_is_mobile()`, needs the server started with `--device "iPhone 15"`.
+
+Playwright MCP blocks `file://` URLs; serve a local file over HTTP instead, such as with `python3 -m http.server`.
 
 For annotation, capture the viewport or full page and crop afterwards: an element-only screenshot (`target`) leaves no room for labels.
 
@@ -33,7 +35,7 @@ Get exact coordinates for each element you will mark with `browser_evaluate`, wi
 (el) => { const r = el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY].map(Math.round) }
 ```
 
-This gives page coordinates, right for a full-page screenshot. For a viewport screenshot, drop `scrollX` and `scrollY`.
+This gives page coordinates, right for a full-page screenshot. For a viewport screenshot, drop `scrollX` and `scrollY`. For an element inside an iframe, such as the block editor canvas, the result is relative to the iframe: add the iframe element's `left + clientLeft` and `top + clientTop`, read from the page with `target` set to the iframe.
 
 For an image that is not from the current page, draw a coordinate grid and read the coordinates from it:
 
@@ -44,10 +46,12 @@ bash scripts/edit.sh <image> <grid.png> --grid [STEP]
 ## 4. Edit
 
 ```bash
-bash scripts/edit.sh <in> <out> '<json list of edits>'
+bash scripts/edit.sh <in> <out> - <<'EOF'
+[{"box": [40, 70, 1240, 112], "label": "Can't save"}, {"crop": [0, 0, 1280, 400]}]
+EOF
 ```
 
-It prints the output path and size. Coordinates are pixels of `<in>`. Edits are drawn in order; `crop` applies last.
+It reads a JSON list of edits from stdin and prints the output path and size. Coordinates are pixels of `<in>`. Edits are drawn in order; `crop` applies last, grows to keep every mark whole and stops at the image edges.
 
 | Edit | Draws |
 |---|---|
@@ -59,7 +63,7 @@ It prints the output path and size. Coordinates are pixels of `<in>`. Edits are 
 | `{"crop": [x1, y1, x2, y2]}` | Keeps only this area |
 
 - `"color"`: `red` (default) for what is wrong, `green` for what works, `orange` for neutral pointers, `blue` for steps, or any hex colour.
-- Use `\n` for a new line in a label. Keep labels short; one to five words reads best.
+- Use `\n` for a new line in a label; long labels wrap to the image width. Keep labels short; one to five words reads best. Labels use the system's sans-serif font; emoji do not render.
 - Point at small elements with an arrow and outline large areas with a box.
 - Crop with a margin of at least 60 px around the marks, so the reader keeps the context.
 
