@@ -88,7 +88,7 @@ def edit(img, edits):
     paint = Painter(img)
     crop = None
     for e in edits:
-        color = COLORS.get(e.get('color', 'orange'), e.get('color'))
+        color = COLORS.get(e.get('color', 'red'), e.get('color'))
         label = e.get('label')
         if 'box' in e:
             paint.box(*e['box'], color, label)

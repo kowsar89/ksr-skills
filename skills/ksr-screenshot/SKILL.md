@@ -58,7 +58,7 @@ It prints the output path and size. Coordinates are pixels of `<in>`. Edits are 
 | `{"redact": [x1, y1, x2, y2]}` | Solid dark block |
 | `{"crop": [x1, y1, x2, y2]}` | Keeps only this area |
 
-- `"color"`: `red` for what is wrong, `green` for what works, `orange` (default) for neutral pointers, `blue` for steps, or any hex colour.
+- `"color"`: `red` (default) for what is wrong, `green` for what works, `orange` for neutral pointers, `blue` for steps, or any hex colour.
 - Use `\n` for a new line in a label. Keep labels short; one to five words reads best.
 - Point at small elements with an arrow and outline large areas with a box.
 - Crop with a margin of at least 60 px around the marks, so the reader keeps the context.
