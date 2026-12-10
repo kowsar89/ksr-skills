@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Extract timestamped frames (video only) and a transcript of boosted speech from an audio or video file.
-# Usage: run.sh <file> [--start SECONDS] [--end SECONDS] [--every SECONDS] [--engine soniox|whisper] [--lang CODES]
+# Usage: run.sh <file> [--start SECONDS] [--end SECONDS] [--every SECONDS] [--engine soniox|whisper] [--lang CODES] [--audio-only]
 set -euo pipefail
 
 SCRIPTS=$(cd "$(dirname "$0")" && pwd)
@@ -8,12 +8,13 @@ DATA=${XDG_DATA_HOME:-$HOME/.local/share}/ksr-audio-video
 MODEL=${KSR_AUDIO_VIDEO_MODEL:-medium}
 
 die() { echo "run: $*" >&2; exit 1; }
-[[ $# -ge 1 && -f $1 ]] || die "usage: run.sh <file> [--start SECONDS] [--end SECONDS] [--every SECONDS] [--engine soniox|whisper] [--lang CODES]"
+[[ $# -ge 1 && -f $1 ]] || die "usage: run.sh <file> [--start SECONDS] [--end SECONDS] [--every SECONDS] [--engine soniox|whisper] [--lang CODES] [--audio-only]"
 
 FILE=$1; shift
-START= END= EVERY= ENGINE=soniox LANGS=
+START= END= EVERY= ENGINE=soniox LANGS= AUDIO_ONLY=
 while [[ $# -gt 0 ]]; do
   case $1 in
+    --audio-only) AUDIO_ONLY=1; shift; continue ;;
     --start) START=$2 ;;
     --end) END=$2 ;;
     --every) EVERY=$2 ;;
@@ -35,8 +36,10 @@ OUT=$(mktemp -d "${TMPDIR:-/tmp}/ksr-audio-video.XXXXXX")
 echo "file: $FILE (${DURATION%.*}s), showing ${START}s-${END}s"
 echo "output: $OUT"
 
+if [[ -n $AUDIO_ONLY ]]; then
+  echo "frames: skipped, --audio-only"
 # "V" skips attached pictures, such as the cover art of an MP3.
-if [[ -z $(ffprobe -v error -select_streams V -show_entries stream=index -of csv=p=0 "$FILE") ]]; then
+elif [[ -z $(ffprobe -v error -select_streams V -show_entries stream=index -of csv=p=0 "$FILE") ]]; then
   echo "frames: none, the file is audio only"
 else
   echo "frames, one every ${EVERY}s:"

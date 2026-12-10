@@ -25,7 +25,7 @@ bash scripts/run.sh <file>
 
 For a video it prints the frames it saved, up to about 30 spread over the video, each named by its second; an audio file has none. Then it prints the transcript with timestamps.
 
-For a video, read every frame listed and use them together with the transcript: tie each spoken remark to what is on screen at that moment, so you understand what the speaker means and what they are showing. Skip the frames only when the user says or clearly means they want the audio alone, such as "just transcribe it" or "audio only".
+When the request is only about the words, such as a transcript, a translation or "what does it say", add `--audio-only`: it saves no frames. Otherwise read every frame listed and use them together with the transcript: tie each spoken remark to what is on screen at that moment, so you understand what the speaker means and what they are showing.
 
 Then do what the user asked.
 
