@@ -32,7 +32,7 @@ Install a specific skill globally, then use it as shown. Examples use Claude Cod
 
    Usage: `/ksr-commit-changes <MR/PR number or URL> <commit SHA>`, e.g. `/ksr-commit-changes 2572 d1591b3d`
 
-4. **ksr-audio-video**: Watch or listen to a local audio or video file through timestamped frames and a transcript of its speech, quiet speech included, then do what you ask with it. Checks for ffmpeg, Python and faster-whisper first and offers to install what is missing.
+4. **ksr-audio-video**: Watch or listen to a local audio or video file through timestamped frames and a transcript of its speech, quiet speech included, then do what you ask with it. Transcribes with [Soniox](https://soniox.com) (good with Bangla; set `SONIOX_API_KEY`), or locally with faster-whisper when you ask for local or Whisper transcription. Checks for ffmpeg, Python and the chosen engine first and offers to install what is missing.
 
    ```bash
    npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-audio-video --force
