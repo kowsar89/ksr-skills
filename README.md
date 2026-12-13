@@ -1,12 +1,12 @@
 # ksr-skills
 
-![Claude Code supported](https://img.shields.io/badge/Claude_Code-supported-D97757) ![Codex supported](https://img.shields.io/badge/Codex-supported-0969DA) ![5 skills](https://img.shields.io/badge/skills-5-238636)
+![Claude Code supported](https://img.shields.io/badge/Claude_Code-supported-D97757) ![Codex supported](https://img.shields.io/badge/Codex-supported-0969DA)
 
-A personal collection of skills for Claude Code and Codex.
+A personal collection of skills for Claude Code, Codex, CommandCode, and other compatible coding agents. Install them with `npx`.
 
 ## Install
 
-Run this from your project directory to install all five skills.
+Run this from your project directory to install all skills.
 
 ```bash
 npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s '*'
@@ -14,7 +14,7 @@ npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s '*'
 
 ## Skills
 
-Expand a skill for an example and its install command. In Codex, replace the leading `/` in Claude Code commands with `$`.
+In Codex, replace the leading `/` in Claude Code commands with `$`.
 
 <details>
 <summary><strong>ksr-ask</strong> — Ask a question without changing files.</summary>
