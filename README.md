@@ -19,6 +19,8 @@ Expand a skill for an example and its install command. In Codex, replace the lea
 <details>
 <summary><strong>ksr-ask</strong> — Ask a question without changing files.</summary>
 
+<br>
+
 > Use this when you want an explanation before deciding what to change.
 >
 > #### Example usage
@@ -37,6 +39,8 @@ Expand a skill for an example and its install command. In Codex, replace the lea
 
 <details>
 <summary><strong>ksr-local-by-flywheel</strong> — Work with WordPress sites in Local.</summary>
+
+<br>
 
 > The skill runs automatically when you mention a LocalWP site.
 >
@@ -57,6 +61,8 @@ Expand a skill for an example and its install command. In Codex, replace the lea
 <details>
 <summary><strong>ksr-commit-changes</strong> — Review changes since a specific commit.</summary>
 
+<br>
+
 > Pass a GitHub PR or GitLab MR number or URL, followed by a commit SHA. The skill creates an HTML diff where you can leave feedback. It excludes merges from the target branch.
 >
 > #### Example usage
@@ -76,6 +82,8 @@ Expand a skill for an example and its install command. In Codex, replace the lea
 <details>
 <summary><strong>ksr-audio-video</strong> — Analyze local audio and video files.</summary>
 
+<br>
+
 > Ask about a recording to trigger the skill. It uses a transcript and, for video, timestamped frames. For [Soniox](https://soniox.com), set `SONIOX_API_KEY`. Ask for local transcription to use faster-whisper. The skill checks for FFmpeg, Python and the transcription engine and offers to install missing dependencies.
 >
 > #### Example usage
@@ -94,6 +102,8 @@ Expand a skill for an example and its install command. In Codex, replace the lea
 
 <details>
 <summary><strong>ksr-screenshot</strong> — Capture and annotate screenshots.</summary>
+
+<br>
 
 > Ask for a screenshot or provide an existing image. The skill can crop, redact secrets and add arrows, boxes, underlines, labels or numbered steps. It checks for Python, Pillow and Playwright MCP and offers to install missing dependencies.
 >
