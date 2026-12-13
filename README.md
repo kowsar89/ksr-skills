@@ -2,7 +2,7 @@
 
 ![Claude Code supported](https://img.shields.io/badge/Claude_Code-supported-D97757) ![Codex supported](https://img.shields.io/badge/Codex-supported-0969DA)
 
-A personal collection of skills for Claude Code, Codex, CommandCode, and other compatible coding agents. Install them with `npx`.
+A personal collection of coding agent skills you can install with `npx skills`.
 
 ## Install
 
@@ -14,7 +14,7 @@ npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s '*'
 
 ## Skills
 
-In Codex, replace the leading `/` in Claude Code commands with `$`.
+Depending on your agent, use `/ksr-ask` or `$ksr-ask`.
 
 <details>
 <summary><strong>ksr-ask</strong> — Ask a question without changing files.</summary>
