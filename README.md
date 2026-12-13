@@ -2,7 +2,7 @@
 
 ![Claude Code supported](https://img.shields.io/badge/Claude_Code-supported-D97757) ![Codex supported](https://img.shields.io/badge/Codex-supported-0969DA)
 
-A personal collection of coding agent skills you can install with `npx skills`.
+Custom coding agent skills I built for my own use. Installable via `npx skills`.
 
 ## Install
 
