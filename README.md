@@ -1,49 +1,82 @@
+# ksr-skills
+
+![Claude Code supported](https://img.shields.io/badge/Claude_Code-supported-D97757) ![Codex supported](https://img.shields.io/badge/Codex-supported-0969DA)
+
+A personal collection of coding agent skills you can install with `npx skills`.
+
 ## Install
 
-Install all skills globally:
+Run this from your project directory to install all skills.
 
 ```bash
-npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s '*' --force
+npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s '*'
 ```
 
-Install a specific skill globally, then use it as shown. Examples use Claude Code's `/<name>`; in Codex, use `$<name>`.
+## Skills
 
-1. **ksr-ask**: Ask-only mode; answers without making changes.
+Depending on your agent, use `/ksr-ask` or `$ksr-ask`.
 
-   ```bash
-   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-ask --force
-   ```
+<details>
+<summary><strong>ksr-ask</strong> — Ask a question without changing files.</summary>
 
-   Usage: `/ksr-ask <question>`, e.g. `/ksr-ask why does the checkout test fail?`
+<br>
 
-2. **ksr-local-by-flywheel**: Work on Local (LocalWP) WordPress sites.
+<table>
+<tr><td colspan="2">Use this when you want an explanation before deciding what to change.</td></tr>
+<tr><th align="left">Example usage</th><td><code>/ksr-ask Why does the checkout test fail?</code></td></tr>
+<tr><th align="left">Installation</th><td><code>npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s ksr-ask</code></td></tr>
+</table>
 
-   ```bash
-   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-local-by-flywheel --force
-   ```
+</details>
 
-   Usage: runs on its own when a task mentions a Local site, e.g. `List the active plugins on mysite.local`
+<details>
+<summary><strong>ksr-local-by-flywheel</strong> — Work with WordPress sites in Local.</summary>
 
-3. **ksr-commit-changes**: Show what changed in a GitLab MR or GitHub PR after a commit, without target-branch merges, as a diff-view HTML page with feedback.
+<br>
 
-   ```bash
-   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-commit-changes --force
-   ```
+<table>
+<tr><td colspan="2">The skill runs automatically when you mention a LocalWP site.</td></tr>
+<tr><th align="left">Example usage</th><td><code>List the active plugins on mysite.local.</code></td></tr>
+<tr><th align="left">Installation</th><td><code>npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s ksr-local-by-flywheel</code></td></tr>
+</table>
 
-   Usage: `/ksr-commit-changes <MR/PR number or URL> <commit SHA>`, e.g. `/ksr-commit-changes 2572 d1591b3d`
+</details>
 
-4. **ksr-audio-video**: Watch or listen to a local audio or video file through timestamped frames and a transcript of its speech, quiet speech included, then do what you ask with it. Transcribes with [Soniox](https://soniox.com) (set `SONIOX_API_KEY`), or locally with faster-whisper when you ask for local or Whisper transcription. Checks for ffmpeg, Python and the chosen engine first and offers to install what is missing.
+<details>
+<summary><strong>ksr-commit-changes</strong> — Review changes since a specific commit.</summary>
 
-   ```bash
-   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-audio-video --force
-   ```
+<br>
 
-   Usage: runs on its own when you ask about an audio or video file, e.g. `What does the narrator say in ~/Videos/feedback.mp4?` or `Summarise ~/Music/call.mp3`
+<table>
+<tr><td colspan="2">Pass a GitHub PR or GitLab MR number or URL, followed by a commit SHA. The skill creates an HTML diff where you can leave feedback. It excludes merges from the target branch.</td></tr>
+<tr><th align="left">Example usage</th><td><code>/ksr-commit-changes 2572 d1591b3d</code></td></tr>
+<tr><th align="left">Installation</th><td><code>npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s ksr-commit-changes</code></td></tr>
+</table>
 
-5. **ksr-screenshot**: Take screenshots of web pages with Playwright MCP and mark them up with thin, minimal arrows, boxes, underlines, labels and numbered steps, redact secrets, and crop. Checks for Python, Pillow and Playwright MCP first and offers to install what is missing.
+</details>
 
-   ```bash
-   npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-screenshot --force
-   ```
+<details>
+<summary><strong>ksr-audio-video</strong> — Analyze local audio and video files.</summary>
 
-   Usage: runs on its own when a task needs screenshots, e.g. `Test the checkout on shop.local and include annotated screenshots in the report` or `Circle the error in ~/Pictures/bug.png`
+<br>
+
+<table>
+<tr><td colspan="2">Ask about a recording to trigger the skill. It uses a transcript and, for video, timestamped frames. For <a href="https://soniox.com">Soniox</a>, set <code>SONIOX_API_KEY</code>. Ask for local transcription to use faster-whisper. The skill checks for FFmpeg, Python and the transcription engine and offers to install missing dependencies.</td></tr>
+<tr><th align="left">Example usage</th><td><code>Summarize ~/Videos/feedback.mp4 and timestamp each suggestion.</code></td></tr>
+<tr><th align="left">Installation</th><td><code>npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s ksr-audio-video</code></td></tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>ksr-screenshot</strong> — Capture and annotate screenshots.</summary>
+
+<br>
+
+<table>
+<tr><td colspan="2">Ask for a screenshot or provide an existing image. The skill can crop, redact secrets and add arrows, boxes, underlines, labels or numbered steps. It checks for Python, Pillow and Playwright MCP and offers to install missing dependencies.</td></tr>
+<tr><th align="left">Example usage</th><td><code>Test checkout on shop.local and mark each step in the screenshots.</code></td></tr>
+<tr><th align="left">Installation</th><td><code>npx skills add 'git@github.com:kowsar89/ksr-skills.git' -s ksr-screenshot</code></td></tr>
+</table>
+
+</details>
