@@ -40,7 +40,7 @@ Install a specific skill globally, then use it as shown. Examples use Claude Cod
 
    Usage: runs on its own when you ask about an audio or video file, e.g. `What does the narrator say in ~/Videos/feedback.mp4?` or `Summarise ~/Music/call.mp3`
 
-5. **ksr-screenshot**: Take screenshots of web pages with Playwright MCP and mark them up with boxes, arrows, labels and numbered steps, redact secrets, and crop. Checks for Python, Pillow and Playwright MCP first and offers to install what is missing.
+5. **ksr-screenshot**: Take screenshots of web pages with Playwright MCP and mark them up with thin, minimal arrows, boxes, underlines, labels and numbered steps, redact secrets, and crop. Checks for Python, Pillow and Playwright MCP first and offers to install what is missing.
 
    ```bash
    npx skills add 'git@github.com:kowsar89/ksr-skills.git' -g -s ksr-screenshot --force

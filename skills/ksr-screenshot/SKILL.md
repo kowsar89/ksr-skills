@@ -1,6 +1,6 @@
 ---
 name: ksr-screenshot
-description: Take screenshots of web pages with Playwright MCP and edit images - boxes, arrows, text labels, numbered steps, redaction, cropping. Use whenever a task needs a screenshot or an annotated image, such as a testing report, bug report, PR description or how-to guide, or when the user asks to mark up, crop or redact an image.
+description: Take screenshots of web pages with Playwright MCP and edit images with thin, minimal marks - arrows, boxes, underlines, text labels, numbered steps, redaction, cropping. Use whenever a task needs a screenshot or an annotated image, such as a testing report, bug report, PR description or how-to guide, or when the user asks to mark up, crop or redact an image.
 ---
 
 # Screenshots
@@ -47,7 +47,7 @@ bash scripts/edit.sh <image> <grid.png> --grid [STEP]
 
 ```bash
 bash scripts/edit.sh <in> <out> - <<'EOF'
-[{"box": [40, 70, 1240, 112], "label": "Can't save"}, {"crop": [0, 0, 1280, 400]}]
+[{"arrow": [300, 160, 210, 112]}, {"crop": [0, 0, 1280, 400]}]
 EOF
 ```
 
@@ -55,16 +55,23 @@ It reads a JSON list of edits from stdin and prints the output path and size. Co
 
 | Edit | Draws |
 |---|---|
-| `{"box": [x1, y1, x2, y2], "label": "..."}` | Rounded box with padding around the area; optional label above it, or below it when there is no room above |
-| `{"arrow": [fromX, fromY, toX, toY], "label": "..."}` | Arrow whose tip touches the target; optional label at its tail |
+| `{"arrow": [fromX, fromY, toX, toY], "label": "..."}` | Thin arrow whose tip touches the target; optional label at its tail |
+| `{"box": [x1, y1, x2, y2], "label": "..."}` | Thin outline just around the area; optional label above it, or below it when there is no room above |
+| `{"underline": [x1, y, x2], "label": "..."}` | Thin line just below `y`, from `x1` to `x2`, such as under a line of text; optional label below it |
 | `{"text": [x, y], "label": "..."}` | Label with its top-left corner at the point |
-| `{"step": [x, y], "label": 1}` | Numbered circle centred on the point, for steps to reproduce |
+| `{"step": [x, y], "label": 1}` | Small numbered circle centred on the point, for steps to reproduce |
 | `{"redact": [x1, y1, x2, y2]}` | Solid dark block |
 | `{"crop": [x1, y1, x2, y2]}` | Keeps only this area |
 
-- `"color"`: `red` (default) for what is wrong, `green` for what works, `orange` for neutral pointers, `blue` for steps, or any hex colour.
-- Use `\n` for a new line in a label; long labels wrap to the image width. Keep labels short; one to five words reads best. Labels use the system's sans-serif font; emoji do not render.
-- Point at small elements with an arrow and outline large areas with a box.
+Labels are text in the mark's colour on white with a thin border. Use `\n` for a new line; long labels wrap to the image width. Labels use the system's sans-serif font; emoji do not render.
+
+Keep the marks minimal:
+
+- An arrow is the default, one per point. Add nothing else when the arrow and the surrounding text make the point.
+- Use a box only when the extent of an area matters, and an underline only for a line of text. Never mark the same thing twice.
+- Add a label only when the image alone can't say what is wrong; keep it to a few words.
+- Start an arrow in empty space and keep it, and every label, off the text it points at.
+- Mark in red (the default). Use another colour only when the meaning needs it: `green` for what works, `orange` for a neutral pointer, `blue` for steps, or any hex colour via `"color"`.
 - Crop with a margin of at least 60 px around the marks, so the reader keeps the context.
 
 ## 5. Check
